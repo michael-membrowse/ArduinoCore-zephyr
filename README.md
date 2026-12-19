@@ -1,4 +1,5 @@
 [![Default branch status](https://github.com/arduino/ArduinoCore-zephyr/actions/workflows/package_core.yml/badge.svg?branch=main&event=push)](https://github.com/arduino/ArduinoCore-zephyr/actions/workflows/package_core.yml)
+[![MemBrowse](https://membrowse.com/badge.svg)](https://membrowse.com/public/arduino/ArduinoCore-zephyr)
 
 # 🪁 Arduino Core for Zephyr
 

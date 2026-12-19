@@ -1,0 +1,182 @@
+[
+  {
+    "target_name": "giga",
+    "setup_cmd": "sudo apt-get update && sudo apt-get install -y --no-install-recommends git cmake wget ninja-build ccache device-tree-compiler zstd unzip rsync jq curl zip && { { yes || true; } | SDK_INSTALL_OPTS=\"--no-hosttools ${GITHUB_TOKEN:+--personal-access-token $GITHUB_TOKEN}\" ./extra/bootstrap.sh -o=--filter=tree:0 || echo \"::warning::extra/bootstrap.sh reported errors (some upstream blobs may be unavailable)\"; } && test -x venv/bin/west && rm -rf $HOME/zephyr-venv && mv venv $HOME/zephyr-venv && ln -s $HOME/zephyr-venv venv && mkdir -p $HOME/membrowse-dl && wget --https-only -nv -O $HOME/membrowse-dl/bootloaders.zip https://downloads.arduino.cc/cores/zephyr/bootloaders-20261130.zip",
+    "build_cmd": "ln -sfn $HOME/zephyr-venv venv && unzip -oq $HOME/membrowse-dl/bootloaders.zip 'firmwares/*/bootloader.*' && . venv/bin/activate && west blobs --auto-accept fetch arduino-api && ./extra/build.sh giga",
+    "elf": "build/arduino_giga_r1_stm32h747xx_m7/loader/zephyr/zephyr.elf",
+    "ld": "build/arduino_giga_r1_stm32h747xx_m7/loader/zephyr/linker.cmd",
+    "map_file": "build/arduino_giga_r1_stm32h747xx_m7/loader/zephyr/zephyr.map",
+    "linker_vars": "",
+    "skip_sections": ".sram1_noinit_reloc SDRAM1"
+  },
+  {
+    "target_name": "nano33ble",
+    "setup_cmd": "sudo apt-get update && sudo apt-get install -y --no-install-recommends git cmake wget ninja-build ccache device-tree-compiler zstd unzip rsync jq curl zip && { { yes || true; } | SDK_INSTALL_OPTS=\"--no-hosttools ${GITHUB_TOKEN:+--personal-access-token $GITHUB_TOKEN}\" ./extra/bootstrap.sh -o=--filter=tree:0 || echo \"::warning::extra/bootstrap.sh reported errors (some upstream blobs may be unavailable)\"; } && test -x venv/bin/west && rm -rf $HOME/zephyr-venv && mv venv $HOME/zephyr-venv && ln -s $HOME/zephyr-venv venv && mkdir -p $HOME/membrowse-dl && wget --https-only -nv -O $HOME/membrowse-dl/bootloaders.zip https://downloads.arduino.cc/cores/zephyr/bootloaders-20261130.zip",
+    "build_cmd": "ln -sfn $HOME/zephyr-venv venv && unzip -oq $HOME/membrowse-dl/bootloaders.zip 'firmwares/*/bootloader.*' && . venv/bin/activate && west blobs --auto-accept fetch arduino-api && ./extra/build.sh nano33ble",
+    "elf": "build/arduino_nano_33_ble_nrf52840_sense/loader/zephyr/zephyr.elf",
+    "ld": "build/arduino_nano_33_ble_nrf52840_sense/loader/zephyr/linker.cmd",
+    "map_file": "build/arduino_nano_33_ble_nrf52840_sense/loader/zephyr/zephyr.map",
+    "linker_vars": "",
+    "skip_sections": ""
+  },
+  {
+    "target_name": "ek_ra8d1",
+    "setup_cmd": "sudo apt-get update && sudo apt-get install -y --no-install-recommends git cmake wget ninja-build ccache device-tree-compiler zstd unzip rsync jq curl zip && { { yes || true; } | SDK_INSTALL_OPTS=\"--no-hosttools ${GITHUB_TOKEN:+--personal-access-token $GITHUB_TOKEN}\" ./extra/bootstrap.sh -o=--filter=tree:0 || echo \"::warning::extra/bootstrap.sh reported errors (some upstream blobs may be unavailable)\"; } && test -x venv/bin/west && rm -rf $HOME/zephyr-venv && mv venv $HOME/zephyr-venv && ln -s $HOME/zephyr-venv venv && mkdir -p $HOME/membrowse-dl && wget --https-only -nv -O $HOME/membrowse-dl/bootloaders.zip https://downloads.arduino.cc/cores/zephyr/bootloaders-20261130.zip",
+    "build_cmd": "ln -sfn $HOME/zephyr-venv venv && unzip -oq $HOME/membrowse-dl/bootloaders.zip 'firmwares/*/bootloader.*' && . venv/bin/activate && west blobs --auto-accept fetch arduino-api && ./extra/build.sh ek_ra8d1",
+    "elf": "build/ek_ra8d1_r7fa8d1bhecbd/loader/zephyr/zephyr.elf",
+    "ld": "build/ek_ra8d1_r7fa8d1bhecbd/loader/zephyr/linker.cmd",
+    "map_file": "build/ek_ra8d1_r7fa8d1bhecbd/loader/zephyr/zephyr.map",
+    "linker_vars": "",
+    "skip_sections": ""
+  },
+  {
+    "target_name": "frdm_mcxn947",
+    "setup_cmd": "sudo apt-get update && sudo apt-get install -y --no-install-recommends git cmake wget ninja-build ccache device-tree-compiler zstd unzip rsync jq curl zip && { { yes || true; } | SDK_INSTALL_OPTS=\"--no-hosttools ${GITHUB_TOKEN:+--personal-access-token $GITHUB_TOKEN}\" ./extra/bootstrap.sh -o=--filter=tree:0 || echo \"::warning::extra/bootstrap.sh reported errors (some upstream blobs may be unavailable)\"; } && test -x venv/bin/west && rm -rf $HOME/zephyr-venv && mv venv $HOME/zephyr-venv && ln -s $HOME/zephyr-venv venv && mkdir -p $HOME/membrowse-dl && wget --https-only -nv -O $HOME/membrowse-dl/bootloaders.zip https://downloads.arduino.cc/cores/zephyr/bootloaders-20261130.zip",
+    "build_cmd": "ln -sfn $HOME/zephyr-venv venv && unzip -oq $HOME/membrowse-dl/bootloaders.zip 'firmwares/*/bootloader.*' && . venv/bin/activate && west blobs --auto-accept fetch arduino-api && ./extra/build.sh frdm_mcxn947",
+    "elf": "build/frdm_mcxn947_mcxn947_cpu0/loader/zephyr/zephyr.elf",
+    "ld": "build/frdm_mcxn947_mcxn947_cpu0/loader/zephyr/linker.cmd",
+    "map_file": "build/frdm_mcxn947_mcxn947_cpu0/loader/zephyr/zephyr.map",
+    "linker_vars": "",
+    "skip_sections": ""
+  },
+  {
+    "target_name": "portentah7",
+    "setup_cmd": "sudo apt-get update && sudo apt-get install -y --no-install-recommends git cmake wget ninja-build ccache device-tree-compiler zstd unzip rsync jq curl zip && { { yes || true; } | SDK_INSTALL_OPTS=\"--no-hosttools ${GITHUB_TOKEN:+--personal-access-token $GITHUB_TOKEN}\" ./extra/bootstrap.sh -o=--filter=tree:0 || echo \"::warning::extra/bootstrap.sh reported errors (some upstream blobs may be unavailable)\"; } && test -x venv/bin/west && rm -rf $HOME/zephyr-venv && mv venv $HOME/zephyr-venv && ln -s $HOME/zephyr-venv venv && mkdir -p $HOME/membrowse-dl && wget --https-only -nv -O $HOME/membrowse-dl/bootloaders.zip https://downloads.arduino.cc/cores/zephyr/bootloaders-20261130.zip",
+    "build_cmd": "ln -sfn $HOME/zephyr-venv venv && unzip -oq $HOME/membrowse-dl/bootloaders.zip 'firmwares/*/bootloader.*' && . venv/bin/activate && west blobs --auto-accept fetch arduino-api && ./extra/build.sh portentah7",
+    "elf": "build/arduino_portenta_h7_stm32h747xx_m7/loader/zephyr/zephyr.elf",
+    "ld": "build/arduino_portenta_h7_stm32h747xx_m7/loader/zephyr/linker.cmd",
+    "map_file": "build/arduino_portenta_h7_stm32h747xx_m7/loader/zephyr/zephyr.map",
+    "linker_vars": "",
+    "skip_sections": ".sram1_noinit_reloc SDRAM1"
+  },
+  {
+    "target_name": "nicla_vision",
+    "setup_cmd": "sudo apt-get update && sudo apt-get install -y --no-install-recommends git cmake wget ninja-build ccache device-tree-compiler zstd unzip rsync jq curl zip && { { yes || true; } | SDK_INSTALL_OPTS=\"--no-hosttools ${GITHUB_TOKEN:+--personal-access-token $GITHUB_TOKEN}\" ./extra/bootstrap.sh -o=--filter=tree:0 || echo \"::warning::extra/bootstrap.sh reported errors (some upstream blobs may be unavailable)\"; } && test -x venv/bin/west && rm -rf $HOME/zephyr-venv && mv venv $HOME/zephyr-venv && ln -s $HOME/zephyr-venv venv && mkdir -p $HOME/membrowse-dl && wget --https-only -nv -O $HOME/membrowse-dl/bootloaders.zip https://downloads.arduino.cc/cores/zephyr/bootloaders-20261130.zip",
+    "build_cmd": "ln -sfn $HOME/zephyr-venv venv && unzip -oq $HOME/membrowse-dl/bootloaders.zip 'firmwares/*/bootloader.*' && . venv/bin/activate && west blobs --auto-accept fetch arduino-api && ./extra/build.sh nicla_vision",
+    "elf": "build/arduino_nicla_vision_stm32h747xx_m7/loader/zephyr/zephyr.elf",
+    "ld": "build/arduino_nicla_vision_stm32h747xx_m7/loader/zephyr/linker.cmd",
+    "map_file": "build/arduino_nicla_vision_stm32h747xx_m7/loader/zephyr/zephyr.map",
+    "linker_vars": "",
+    "skip_sections": ".sram1_noinit_reloc"
+  },
+  {
+    "target_name": "frdm_rw612",
+    "setup_cmd": "sudo apt-get update && sudo apt-get install -y --no-install-recommends git cmake wget ninja-build ccache device-tree-compiler zstd unzip rsync jq curl zip && { { yes || true; } | SDK_INSTALL_OPTS=\"--no-hosttools ${GITHUB_TOKEN:+--personal-access-token $GITHUB_TOKEN}\" ./extra/bootstrap.sh -o=--filter=tree:0 || echo \"::warning::extra/bootstrap.sh reported errors (some upstream blobs may be unavailable)\"; } && test -x venv/bin/west && rm -rf $HOME/zephyr-venv && mv venv $HOME/zephyr-venv && ln -s $HOME/zephyr-venv venv && mkdir -p $HOME/membrowse-dl && wget --https-only -nv -O $HOME/membrowse-dl/bootloaders.zip https://downloads.arduino.cc/cores/zephyr/bootloaders-20261130.zip",
+    "build_cmd": "ln -sfn $HOME/zephyr-venv venv && unzip -oq $HOME/membrowse-dl/bootloaders.zip 'firmwares/*/bootloader.*' && . venv/bin/activate && west blobs --auto-accept fetch arduino-api && ./extra/build.sh frdm_rw612",
+    "elf": "build/frdm_rw612_rw612/loader/zephyr/zephyr.elf",
+    "ld": "build/frdm_rw612_rw612/loader/zephyr/linker.cmd",
+    "map_file": "build/frdm_rw612_rw612/loader/zephyr/zephyr.map",
+    "linker_vars": "",
+    "skip_sections": ""
+  },
+  {
+    "target_name": "nicla_sense",
+    "setup_cmd": "sudo apt-get update && sudo apt-get install -y --no-install-recommends git cmake wget ninja-build ccache device-tree-compiler zstd unzip rsync jq curl zip && { { yes || true; } | SDK_INSTALL_OPTS=\"--no-hosttools ${GITHUB_TOKEN:+--personal-access-token $GITHUB_TOKEN}\" ./extra/bootstrap.sh -o=--filter=tree:0 || echo \"::warning::extra/bootstrap.sh reported errors (some upstream blobs may be unavailable)\"; } && test -x venv/bin/west && rm -rf $HOME/zephyr-venv && mv venv $HOME/zephyr-venv && ln -s $HOME/zephyr-venv venv && mkdir -p $HOME/membrowse-dl && wget --https-only -nv -O $HOME/membrowse-dl/bootloaders.zip https://downloads.arduino.cc/cores/zephyr/bootloaders-20261130.zip",
+    "build_cmd": "ln -sfn $HOME/zephyr-venv venv && unzip -oq $HOME/membrowse-dl/bootloaders.zip 'firmwares/*/bootloader.*' && . venv/bin/activate && west blobs --auto-accept fetch arduino-api && ./extra/build.sh nicla_sense",
+    "elf": "build/arduino_nicla_sense_me_nrf52832/loader/zephyr/zephyr.elf",
+    "ld": "build/arduino_nicla_sense_me_nrf52832/loader/zephyr/linker.cmd",
+    "map_file": "build/arduino_nicla_sense_me_nrf52832/loader/zephyr/zephyr.map",
+    "linker_vars": "",
+    "skip_sections": ""
+  },
+  {
+    "target_name": "portentac33",
+    "setup_cmd": "sudo apt-get update && sudo apt-get install -y --no-install-recommends git cmake wget ninja-build ccache device-tree-compiler zstd unzip rsync jq curl zip && { { yes || true; } | SDK_INSTALL_OPTS=\"--no-hosttools ${GITHUB_TOKEN:+--personal-access-token $GITHUB_TOKEN}\" ./extra/bootstrap.sh -o=--filter=tree:0 || echo \"::warning::extra/bootstrap.sh reported errors (some upstream blobs may be unavailable)\"; } && test -x venv/bin/west && rm -rf $HOME/zephyr-venv && mv venv $HOME/zephyr-venv && ln -s $HOME/zephyr-venv venv && mkdir -p $HOME/membrowse-dl && wget --https-only -nv -O $HOME/membrowse-dl/bootloaders.zip https://downloads.arduino.cc/cores/zephyr/bootloaders-20261130.zip",
+    "build_cmd": "ln -sfn $HOME/zephyr-venv venv && unzip -oq $HOME/membrowse-dl/bootloaders.zip 'firmwares/*/bootloader.*' && . venv/bin/activate && west blobs --auto-accept fetch arduino-api && ./extra/build.sh portentac33",
+    "elf": "build/arduino_portenta_c33_r7fa6m5bh3cfc/loader/zephyr/zephyr.elf",
+    "ld": "build/arduino_portenta_c33_r7fa6m5bh3cfc/loader/zephyr/linker.cmd",
+    "map_file": "build/arduino_portenta_c33_r7fa6m5bh3cfc/loader/zephyr/zephyr.map",
+    "linker_vars": "",
+    "skip_sections": ""
+  },
+  {
+    "target_name": "opta",
+    "setup_cmd": "sudo apt-get update && sudo apt-get install -y --no-install-recommends git cmake wget ninja-build ccache device-tree-compiler zstd unzip rsync jq curl zip && { { yes || true; } | SDK_INSTALL_OPTS=\"--no-hosttools ${GITHUB_TOKEN:+--personal-access-token $GITHUB_TOKEN}\" ./extra/bootstrap.sh -o=--filter=tree:0 || echo \"::warning::extra/bootstrap.sh reported errors (some upstream blobs may be unavailable)\"; } && test -x venv/bin/west && rm -rf $HOME/zephyr-venv && mv venv $HOME/zephyr-venv && ln -s $HOME/zephyr-venv venv && mkdir -p $HOME/membrowse-dl && wget --https-only -nv -O $HOME/membrowse-dl/bootloaders.zip https://downloads.arduino.cc/cores/zephyr/bootloaders-20261130.zip",
+    "build_cmd": "ln -sfn $HOME/zephyr-venv venv && unzip -oq $HOME/membrowse-dl/bootloaders.zip 'firmwares/*/bootloader.*' && . venv/bin/activate && west blobs --auto-accept fetch arduino-api && ./extra/build.sh opta",
+    "elf": "build/arduino_opta_stm32h747xx_m7/loader/zephyr/zephyr.elf",
+    "ld": "build/arduino_opta_stm32h747xx_m7/loader/zephyr/linker.cmd",
+    "map_file": "build/arduino_opta_stm32h747xx_m7/loader/zephyr/zephyr.map",
+    "linker_vars": "",
+    "skip_sections": ".sram1_noinit_reloc"
+  },
+  {
+    "target_name": "nano_matter",
+    "setup_cmd": "sudo apt-get update && sudo apt-get install -y --no-install-recommends git cmake wget ninja-build ccache device-tree-compiler zstd unzip rsync jq curl zip && { { yes || true; } | SDK_INSTALL_OPTS=\"--no-hosttools ${GITHUB_TOKEN:+--personal-access-token $GITHUB_TOKEN}\" ./extra/bootstrap.sh -o=--filter=tree:0 || echo \"::warning::extra/bootstrap.sh reported errors (some upstream blobs may be unavailable)\"; } && test -x venv/bin/west && rm -rf $HOME/zephyr-venv && mv venv $HOME/zephyr-venv && ln -s $HOME/zephyr-venv venv && mkdir -p $HOME/membrowse-dl && wget --https-only -nv -O $HOME/membrowse-dl/bootloaders.zip https://downloads.arduino.cc/cores/zephyr/bootloaders-20261130.zip",
+    "build_cmd": "ln -sfn $HOME/zephyr-venv venv && unzip -oq $HOME/membrowse-dl/bootloaders.zip 'firmwares/*/bootloader.*' && . venv/bin/activate && west blobs --auto-accept fetch arduino-api && ./extra/build.sh nano_matter",
+    "elf": "build/arduino_nano_matter_mgm240sd22vna/loader/zephyr/zephyr.elf",
+    "ld": "build/arduino_nano_matter_mgm240sd22vna/loader/zephyr/linker.cmd",
+    "map_file": "build/arduino_nano_matter_mgm240sd22vna/loader/zephyr/zephyr.map",
+    "linker_vars": "",
+    "skip_sections": ""
+  },
+  {
+    "target_name": "unoq",
+    "setup_cmd": "sudo apt-get update && sudo apt-get install -y --no-install-recommends git cmake wget ninja-build ccache device-tree-compiler zstd unzip rsync jq curl zip && { { yes || true; } | SDK_INSTALL_OPTS=\"--no-hosttools ${GITHUB_TOKEN:+--personal-access-token $GITHUB_TOKEN}\" ./extra/bootstrap.sh -o=--filter=tree:0 || echo \"::warning::extra/bootstrap.sh reported errors (some upstream blobs may be unavailable)\"; } && test -x venv/bin/west && rm -rf $HOME/zephyr-venv && mv venv $HOME/zephyr-venv && ln -s $HOME/zephyr-venv venv && mkdir -p $HOME/membrowse-dl && wget --https-only -nv -O $HOME/membrowse-dl/bootloaders.zip https://downloads.arduino.cc/cores/zephyr/bootloaders-20261130.zip",
+    "build_cmd": "ln -sfn $HOME/zephyr-venv venv && unzip -oq $HOME/membrowse-dl/bootloaders.zip 'firmwares/*/bootloader.*' && . venv/bin/activate && west blobs --auto-accept fetch arduino-api && ./extra/build.sh unoq",
+    "elf": "build/arduino_uno_q_stm32u585xx/loader/zephyr/zephyr.elf",
+    "ld": "build/arduino_uno_q_stm32u585xx/loader/zephyr/linker.cmd",
+    "map_file": "build/arduino_uno_q_stm32u585xx/loader/zephyr/zephyr.map",
+    "linker_vars": "",
+    "skip_sections": ""
+  },
+  {
+    "target_name": "nano_connect",
+    "setup_cmd": "sudo apt-get update && sudo apt-get install -y --no-install-recommends git cmake wget ninja-build ccache device-tree-compiler zstd unzip rsync jq curl zip && { { yes || true; } | SDK_INSTALL_OPTS=\"--no-hosttools ${GITHUB_TOKEN:+--personal-access-token $GITHUB_TOKEN}\" ./extra/bootstrap.sh -o=--filter=tree:0 || echo \"::warning::extra/bootstrap.sh reported errors (some upstream blobs may be unavailable)\"; } && test -x venv/bin/west && rm -rf $HOME/zephyr-venv && mv venv $HOME/zephyr-venv && ln -s $HOME/zephyr-venv venv && mkdir -p $HOME/membrowse-dl && wget --https-only -nv -O $HOME/membrowse-dl/bootloaders.zip https://downloads.arduino.cc/cores/zephyr/bootloaders-20261130.zip",
+    "build_cmd": "ln -sfn $HOME/zephyr-venv venv && unzip -oq $HOME/membrowse-dl/bootloaders.zip 'firmwares/*/bootloader.*' && . venv/bin/activate && west blobs --auto-accept fetch arduino-api && ./extra/build.sh nano_connect",
+    "elf": "build/arduino_nano_connect_rp2040/loader/zephyr/zephyr.elf",
+    "ld": "build/arduino_nano_connect_rp2040/loader/zephyr/linker.cmd",
+    "map_file": "build/arduino_nano_connect_rp2040/loader/zephyr/zephyr.map",
+    "linker_vars": "",
+    "skip_sections": ""
+  },
+  {
+    "target_name": "ventunoq",
+    "setup_cmd": "sudo apt-get update && sudo apt-get install -y --no-install-recommends git cmake wget ninja-build ccache device-tree-compiler zstd unzip rsync jq curl zip && { { yes || true; } | SDK_INSTALL_OPTS=\"--no-hosttools ${GITHUB_TOKEN:+--personal-access-token $GITHUB_TOKEN}\" ./extra/bootstrap.sh -o=--filter=tree:0 || echo \"::warning::extra/bootstrap.sh reported errors (some upstream blobs may be unavailable)\"; } && test -x venv/bin/west && rm -rf $HOME/zephyr-venv && mv venv $HOME/zephyr-venv && ln -s $HOME/zephyr-venv venv && mkdir -p $HOME/membrowse-dl && wget --https-only -nv -O $HOME/membrowse-dl/bootloaders.zip https://downloads.arduino.cc/cores/zephyr/bootloaders-20261130.zip",
+    "build_cmd": "ln -sfn $HOME/zephyr-venv venv && unzip -oq $HOME/membrowse-dl/bootloaders.zip 'firmwares/*/bootloader.*' && . venv/bin/activate && west blobs --auto-accept fetch arduino-api && ./extra/build.sh ventunoq",
+    "elf": "build/arduino_ventuno_q_stm32h5f5xx/loader/zephyr/zephyr.elf",
+    "ld": "build/arduino_ventuno_q_stm32h5f5xx/loader/zephyr/linker.cmd",
+    "map_file": "build/arduino_ventuno_q_stm32h5f5xx/loader/zephyr/zephyr.map",
+    "linker_vars": "",
+    "skip_sections": ""
+  },
+  {
+    "target_name": "seeed_xiao_ble",
+    "setup_cmd": "sudo apt-get update && sudo apt-get install -y --no-install-recommends git cmake wget ninja-build ccache device-tree-compiler zstd unzip rsync jq curl zip && { { yes || true; } | SDK_INSTALL_OPTS=\"--no-hosttools ${GITHUB_TOKEN:+--personal-access-token $GITHUB_TOKEN}\" ./extra/bootstrap.sh -o=--filter=tree:0 || echo \"::warning::extra/bootstrap.sh reported errors (some upstream blobs may be unavailable)\"; } && test -x venv/bin/west && rm -rf $HOME/zephyr-venv && mv venv $HOME/zephyr-venv && ln -s $HOME/zephyr-venv venv && mkdir -p $HOME/membrowse-dl && wget --https-only -nv -O $HOME/membrowse-dl/bootloaders.zip https://downloads.arduino.cc/cores/zephyr/bootloaders-20261130.zip",
+    "build_cmd": "ln -sfn $HOME/zephyr-venv venv && unzip -oq $HOME/membrowse-dl/bootloaders.zip 'firmwares/*/bootloader.*' && . venv/bin/activate && west blobs --auto-accept fetch arduino-api && ./extra/build.sh seeed_xiao_ble",
+    "elf": "build/xiao_ble_nrf52840/loader/zephyr/zephyr.elf",
+    "ld": "build/xiao_ble_nrf52840/loader/zephyr/linker.cmd",
+    "map_file": "build/xiao_ble_nrf52840/loader/zephyr/zephyr.map",
+    "linker_vars": "",
+    "skip_sections": ""
+  },
+  {
+    "target_name": "seeed_xiao_nrf54l15",
+    "setup_cmd": "sudo apt-get update && sudo apt-get install -y --no-install-recommends git cmake wget ninja-build ccache device-tree-compiler zstd unzip rsync jq curl zip && { { yes || true; } | SDK_INSTALL_OPTS=\"--no-hosttools ${GITHUB_TOKEN:+--personal-access-token $GITHUB_TOKEN}\" ./extra/bootstrap.sh -o=--filter=tree:0 || echo \"::warning::extra/bootstrap.sh reported errors (some upstream blobs may be unavailable)\"; } && test -x venv/bin/west && rm -rf $HOME/zephyr-venv && mv venv $HOME/zephyr-venv && ln -s $HOME/zephyr-venv venv && mkdir -p $HOME/membrowse-dl && wget --https-only -nv -O $HOME/membrowse-dl/bootloaders.zip https://downloads.arduino.cc/cores/zephyr/bootloaders-20261130.zip",
+    "build_cmd": "ln -sfn $HOME/zephyr-venv venv && unzip -oq $HOME/membrowse-dl/bootloaders.zip 'firmwares/*/bootloader.*' && . venv/bin/activate && west blobs --auto-accept fetch arduino-api && ./extra/build.sh seeed_xiao_nrf54l15",
+    "elf": "build/xiao_nrf54l15_nrf54l15_cpuapp/loader/zephyr/zephyr.elf",
+    "ld": "build/xiao_nrf54l15_nrf54l15_cpuapp/loader/zephyr/linker.cmd",
+    "map_file": "build/xiao_nrf54l15_nrf54l15_cpuapp/loader/zephyr/zephyr.map",
+    "linker_vars": "",
+    "skip_sections": ""
+  },
+  {
+    "target_name": "native_sim",
+    "setup_cmd": "sudo apt-get update && sudo apt-get install -y --no-install-recommends git cmake wget ninja-build ccache device-tree-compiler zstd unzip rsync jq curl zip && { { yes || true; } | SDK_INSTALL_OPTS=\"--no-hosttools ${GITHUB_TOKEN:+--personal-access-token $GITHUB_TOKEN}\" ./extra/bootstrap.sh -o=--filter=tree:0 || echo \"::warning::extra/bootstrap.sh reported errors (some upstream blobs may be unavailable)\"; } && test -x venv/bin/west && rm -rf $HOME/zephyr-venv && mv venv $HOME/zephyr-venv && ln -s $HOME/zephyr-venv venv && mkdir -p $HOME/membrowse-dl && wget --https-only -nv -O $HOME/membrowse-dl/bootloaders.zip https://downloads.arduino.cc/cores/zephyr/bootloaders-20261130.zip",
+    "build_cmd": "ln -sfn $HOME/zephyr-venv venv && unzip -oq $HOME/membrowse-dl/bootloaders.zip 'firmwares/*/bootloader.*' && . venv/bin/activate && west blobs --auto-accept fetch arduino-api && ./extra/build.sh native_sim",
+    "elf": "build/native_sim_native_64/loader/zephyr/zephyr.exe",
+    "ld": "",
+    "map_file": "",
+    "linker_vars": "",
+    "skip_sections": ".noinit.WEST_TOPDIR/zephyr/lib/libc/common/source/stdlib/malloc.c.0 .noinit.WEST_TOPDIR/zephyr/kernel/mempool.c.kheap_buf__system_heap"
+  },
+  {
+    "target_name": "nanoxllink",
+    "setup_cmd": "sudo apt-get update && sudo apt-get install -y --no-install-recommends git cmake wget ninja-build ccache device-tree-compiler zstd unzip rsync jq curl zip && { { yes || true; } | SDK_INSTALL_OPTS=\"--no-hosttools ${GITHUB_TOKEN:+--personal-access-token $GITHUB_TOKEN}\" ./extra/bootstrap.sh -o=--filter=tree:0 || echo \"::warning::extra/bootstrap.sh reported errors (some upstream blobs may be unavailable)\"; } && test -x venv/bin/west && rm -rf $HOME/zephyr-venv && mv venv $HOME/zephyr-venv && ln -s $HOME/zephyr-venv venv && mkdir -p $HOME/membrowse-dl && wget --https-only -nv -O $HOME/membrowse-dl/bootloaders.zip https://downloads.arduino.cc/cores/zephyr/bootloaders-20261130.zip",
+    "build_cmd": "ln -sfn $HOME/zephyr-venv venv && unzip -oq $HOME/membrowse-dl/bootloaders.zip 'firmwares/*/bootloader.*' && . venv/bin/activate && west blobs --auto-accept fetch arduino-api && ./extra/build.sh nanoxllink",
+    "elf": "build/arduino_nano_xl_link_pic32ck2051sg01144/loader/zephyr/zephyr.elf",
+    "ld": "build/arduino_nano_xl_link_pic32ck2051sg01144/loader/zephyr/linker.cmd",
+    "map_file": "build/arduino_nano_xl_link_pic32ck2051sg01144/loader/zephyr/zephyr.map",
+    "linker_vars": "",
+    "skip_sections": ""
+  }
+]
